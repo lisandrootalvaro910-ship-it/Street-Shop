@@ -1,0 +1,282 @@
+<!-- login.html CORREGIDO -->
+<<!-- inventario.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventario - street shop</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,black,#0e0107);
+color:#333;
+padding:20px;
+}
+
+header{
+background:white;
+padding:20px 30px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(8, 0, 0, 0.08);
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+header h1{
+color:#5ca85c;
+}
+
+.btn{
+padding:10px 18px;
+background:green;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+border:none;
+cursor:pointer;
+}
+
+.btn:hover{
+background:green;
+}
+
+.contenedor{
+display:grid;
+grid-template-columns:1fr 1.3fr;
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+/* FONDO CON IMAGEN URL */
+background:
+linear-gradient(rgba(255, 255, 255, 0.7),rgba(255, 255, 255, 0.75)),
+url('https://fotografiaesencial.com/blog/wp-content/uploads//Foto-urbana.jpg')
+center/cover no-repeat;
+}
+
+.card h2{
+margin-bottom:15px;
+color:#5ca85c;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:15px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #eee;
+}
+
+th{
+background:#d8f3d8;
+}
+
+.acciones button{
+margin:2px;
+padding:6px 10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+color:white;
+}
+
+.editar{
+background:#5ca85c;
+}
+
+.eliminar{
+background:#e74c3c;
+}
+
+.mensaje{
+margin-top:12px;
+color:#5ca85c;
+font-weight:bold;
+}
+
+@media(max-width:900px){
+.contenedor{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📦 Inventario</h1>
+<a href="dashboard.html" class="btn">Volver</a>
+</header>
+
+<div class="contenedor">
+
+<div class="card">
+<h2>Agregar Producto</h2>
+
+<input type="text" id="nombre" placeholder="Nombre del producto">
+<input type="text" id="descripcion" placeholder="Descripción">
+<input type="number" id="precio" placeholder="Precio">
+<input type="number" id="cantidad" placeholder="Cantidad">
+
+<button class="btn" onclick="guardarProducto()">Guardar Producto</button>
+
+<p class="mensaje" id="mensaje"></p>
+</div>
+
+<div class="card">
+<h2>Productos Registrados</h2>
+
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Precio</th>
+<th>Cantidad</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody id="tablaProductos">
+</tbody>
+
+</table>
+</div>
+
+</div>
+
+<script>
+let editando = -1;
+
+window.onload = function(){
+mostrarProductos();
+}
+
+function obtenerProductos(){
+return JSON.parse(localStorage.getItem("productos")) || [];
+}
+
+function guardarEnStorage(productos){
+localStorage.setItem("productos", JSON.stringify(productos));
+}
+
+function guardarProducto(){
+
+let nombre = document.getElementById("nombre").value.trim();
+let descripcion = document.getElementById("descripcion").value.trim();
+let precio = document.getElementById("precio").value.trim();
+let cantidad = document.getElementById("cantidad").value.trim();
+
+if(nombre==="" || precio==="" || cantidad===""){
+alert("Completa los campos");
+return;
+}
+
+let productos = obtenerProductos();
+
+let producto = {
+nombre:nombre,
+descripcion:descripcion,
+precio:precio,
+cantidad:cantidad
+};
+
+if(editando === -1){
+productos.push(producto);
+document.getElementById("mensaje").innerText="✅ Producto guardado correctamente";
+}else{
+productos[editando] = producto;
+document.getElementById("mensaje").innerText="✏️ Producto actualizado";
+editando = -1;
+}
+
+guardarEnStorage(productos);
+mostrarProductos();
+limpiarCampos();
+}
+
+function mostrarProductos(){
+
+let productos = obtenerProductos();
+let tabla = document.getElementById("tablaProductos");
+
+tabla.innerHTML="";
+
+for(let i=0; i<productos.length; i++){
+
+tabla.innerHTML += `
+<tr>
+<td>${productos[i].nombre}</td>
+<td>$${productos[i].precio}</td>
+<td>${productos[i].cantidad}</td>
+<td class="acciones">
+<button class="editar" onclick="editarProducto(${i})">Editar</button>
+<button class="eliminar" onclick="eliminarProducto(${i})">Eliminar</button>
+</td>
+</tr>
+`;
+}
+}
+
+function editarProducto(i){
+
+let productos = obtenerProductos();
+
+document.getElementById("nombre").value = productos[i].nombre;
+document.getElementById("descripcion").value = productos[i].descripcion;
+document.getElementById("precio").value = productos[i].precio;
+document.getElementById("cantidad").value = productos[i].cantidad;
+
+editando = i;
+}
+
+function eliminarProducto(i){
+
+let productos = obtenerProductos();
+
+productos.splice(i,1);
+
+guardarEnStorage(productos);
+mostrarProductos();
+
+document.getElementById("mensaje").innerText="🗑️ Producto eliminado";
+}
+
+function limpiarCampos(){
+document.getElementById("nombre").value="";
+document.getElementById("descripcion").value="";
+document.getElementById("precio").value="";
+document.getElementById("cantidad").value="";
+}
+</script>
+
+</body>
+</html>

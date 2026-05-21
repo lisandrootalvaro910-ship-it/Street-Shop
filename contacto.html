@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto -street shop</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#f8fff8,#fff0f7);
+color:#333;
+}
+
+/* HEADER */
+header{
+background:white;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+header h1{
+color:#5ca85c;
+font-size:30px;
+}
+
+nav a{
+text-decoration:none;
+margin-left:20px;
+color:#444;
+font-weight:600;
+transition:.3s;
+}
+
+nav a:hover{
+color:#12c949;
+}
+
+/* CONTENIDO */
+.contacto{
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+}
+
+.card{
+background:rgb(255, 255, 255);
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(255, 255, 255, 0.08);
+/* FONDO CON IMAGEN URL */
+background:
+linear-gradient(rgba(17, 17, 17, 0.7),rgba(22, 22, 22, 0.75)),
+url('https://ethic.es/wp-content/uploads/2019/08/graffitti.jpg')
+center/cover no-repeat;
+}
+
+.card h2{
+margin-bottom:20px;
+color:#5ca85c;
+font-size:30px;
+}
+
+.info p{
+font-size:18px;
+margin-bottom:15px;
+color:#ffffff;
+}
+
+.info strong{
+color:#ffffff;
+}
+
+form input,
+form textarea{
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border:1px solid #ddd;
+border-radius:12px;
+font-size:15px;
+outline:none;
+}
+
+form textarea{
+height:140px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+background:#0be742;
+color:white;
+font-size:16px;
+font-weight:bold;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#06e66a;
+transform:scale(1.02);
+}
+
+/* FOOTER */
+footer{
+margin-top:30px;
+background:#080808d0;
+text-align:center;
+padding:25px;
+color:#ffffff;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+.contacto{
+grid-template-columns:1fr;
+}
+header{
+flex-direction:column;
+gap:15px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1> street shop</h1>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="catalogo.html">Catálogo</a>
+<a href="contacto.html">Contacto</a>
+<a href="login.html">Administrador</a>
+</nav>
+</header>
+
+<section class="contacto">
+
+<div class="card">
+<h2>Contáctanos</h2>
+
+<div class="info">
+<p><strong>📍 Ubicación:</strong> La Ceja, Antioquia</p>
+<p><strong>📞 Teléfono 1:</strong> 316 9196858</p>
+<p><strong>🙎🏻 Encargados:</strong> Camila Ramirez
+                                    Salome Correa
+                                    Lisandro otalvaro                 
+                                    Samuel Toro
+                                    Simon Toro</p>
+<p><strong>⏰ Horario:</strong> Lunes a Sábado 8:00 AM - 6:00 PM</p>
+</div>
+</div>
+
+<div class="card">
+<h2>Envíanos un mensaje</h2>
+
+<form>
+<input type="text" placeholder="Tu nombre">
+<input type="email" placeholder="Correo electrónico">
+<input type="text" placeholder="Asunto">
+<textarea placeholder="Escribe tu mensaje"></textarea>
+<button type="submit">Enviar mensaje</button>
+</form>
+
+</div>
+
+</section>
+
+<footer>
+<p>street shop © 2026 | La Ceja, Antioquia</p>
+</footer>
+
+</body>
+</html>

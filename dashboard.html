@@ -1,0 +1,199 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Administrador - street shop</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#f8fff8,#fff0f7);
+color:#333;
+}
+
+/* HEADER */
+header{
+background:rgb(12, 0, 0);
+padding:20px 35px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#5ca85c;
+}
+
+.usuario{
+font-size:16px;
+font-weight:600;
+color:#666;
+}
+
+/* BIENVENIDO */
+.banner{
+margin:30px;
+padding:35px;
+border-radius:25px;
+background:url('https://ethic.es/wp-content/uploads/2019/08/graffitti.jpg') center/cover;
+position:relative;
+overflow:hidden;
+}
+
+.capa{
+background:rgba(255,255,255,.82);
+padding:30px;
+border-radius:20px;
+}
+
+.capa h1{
+font-size:38px;
+color:#444;
+margin-bottom:10px;
+}
+
+.capa p{
+font-size:18px;
+color:#666;
+}
+
+/* TARJETAS */
+.panel{
+max-width:1200px;
+margin:auto;
+padding:10px 25px 50px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgb(14, 0, 0);
+padding:30px;
+border-radius:22px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h2{
+font-size:24px;
+margin-bottom:12px;
+color:#5ca85c;
+}
+
+.card p{
+font-size:15px;
+color:#e6e1e1;
+margin-bottom:18px;
+line-height:1.5;
+}
+
+.btn{
+display:inline-block;
+padding:12px 22px;
+background:#0ae20a;
+color:white;
+text-decoration:none;
+border-radius:12px;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+background:green;
+}
+
+footer{
+background:#d8f3d8;
+padding:22px;
+text-align:center;
+color:#080000d7;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+gap:12px;
+text-align:center;
+}
+
+.banner{
+margin:20px;
+}
+
+.capa h1{
+font-size:28px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">street shop</div>
+<div class="usuario">Bienvenido</div>
+</header>
+
+<section class="banner">
+<div class="capa">
+<h1>Panel Administrativo</h1>
+<p>Administra inventario, ventas, proveedores y reportes de forma rápida y segura.</p>
+</div>
+</section>
+
+<section class="panel">
+
+<div class="card">
+<h2>Inventario</h2>
+<p>Agrega, modifica o elimina productos disponibles en el catálogo.</p>
+<a href="inventario.html" class="btn">Entrar</a>
+</div>
+
+<div class="card">
+<h2>Catálogo Público</h2>
+<p>Observa cómo ven los clientes los productos publicados.</p>
+<a href="catalogo.html" class="btn">Ver</a>
+</div>
+
+
+
+<div class="card">
+<h2>Catalogo privado</h2>
+<p>Agregar nuevos productos, cambia precios, actualiza descripciones o elimina productos del catalogo publico.</p>
+<a href="catalogo_admin.html" class="btn">Modificar</a>
+</div>
+
+<div class="card">
+<h2> Cerrar Sesión</h2>
+<p>Salir del panel administrativo de manera segura.</p>
+<a href="login.html" class="btn">Salir</a>
+</div>
+
+</section>
+
+<footer>
+street shop © 2026 | Sistema Administrativo
+</footer>
+
+</body>
+</html>

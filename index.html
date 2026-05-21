@@ -1,0 +1,262 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street Shop</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#000;
+color:white;
+}
+
+/* HEADER */
+header{
+background:#050505;
+padding:20px 35px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 0 15px rgba(0,255,100,.2);
+border-bottom:1px solid #111;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:34px;
+font-weight:bold;
+color:#00ff66;
+animation:brillar 1s infinite alternate;
+text-shadow:0 0 10px #00ff66,0 0 20px #00ff66;
+}
+
+nav a{
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+color:#00aaff;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00ff66;
+text-shadow:0 0 10px #00ff66;
+}
+
+/* TITILAR */
+@keyframes brillar{
+0%{opacity:1;}
+100%{opacity:.4;}
+}
+
+/* HERO */
+.hero{
+height:90vh;
+background:url('https://ethic.es/wp-content/uploads/2019/08/graffitti.jpg') center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+}
+
+.capa{
+background:rgba(0,0,0,.75);
+padding:45px;
+border-radius:25px;
+max-width:760px;
+border:1px solid #00ff66;
+box-shadow:0 0 20px rgba(0,255,100,.2);
+}
+
+.capa h1{
+font-size:54px;
+color:#00ff66;
+margin-bottom:15px;
+animation:brillar 1s infinite alternate;
+}
+
+.capa p{
+font-size:19px;
+color:#ddd;
+line-height:1.7;
+margin-bottom:25px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 24px;
+background:#00aaff;
+color:white;
+text-decoration:none;
+border-radius:12px;
+font-weight:bold;
+transition:.3s;
+margin:5px;
+}
+
+.btn:hover{
+background:#00ff66;
+color:#000;
+transform:scale(1.05);
+}
+
+/* TITULO */
+.titulo{
+text-align:center;
+padding:60px 20px 20px;
+}
+
+.titulo h2{
+font-size:40px;
+color:#00aaff;
+animation:brillar 1.2s infinite alternate;
+}
+
+/* TARJETAS */
+.panel{
+max-width:1200px;
+margin:auto;
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:#0b0b0b;
+padding:28px;
+border-radius:24px;
+box-shadow:0 0 15px rgba(0,170,255,.15);
+text-align:center;
+transition:.3s;
+border:1px solid #111;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 20px rgba(0,255,100,.35);
+}
+
+.card h3{
+font-size:24px;
+color:#00ff66;
+margin-bottom:12px;
+}
+
+.card p{
+font-size:15px;
+color:#bbb;
+line-height:1.6;
+margin-bottom:18px;
+}
+
+/* CONTACTO */
+.contacto{
+max-width:1100px;
+margin:40px auto;
+padding:35px;
+background:#0b0b0b;
+border-radius:25px;
+box-shadow:0 0 15px rgba(0,170,255,.15);
+text-align:center;
+}
+
+.contacto h2{
+font-size:34px;
+color:#00aaff;
+margin-bottom:15px;
+}
+
+.contacto p{
+font-size:17px;
+color:#ddd;
+line-height:1.8;
+}
+
+/* FOOTER */
+footer{
+background:#050505;
+padding:25px;
+text-align:center;
+margin-top:40px;
+color:#00ff66;
+font-size:15px;
+border-top:1px solid #111;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+gap:15px;
+text-align:center;
+}
+
+nav a{
+display:block;
+margin:8px 0;
+}
+
+.hero{
+height:auto;
+padding:60px 15px;
+}
+
+.capa h1{
+font-size:36px;
+}
+
+.titulo h2{
+font-size:30px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">👕 Street Shop</div>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="catalogo.html">Catálogo</a>
+<a href="contacto.html">Contacto</a>
+<a href="login.html">Administrador</a>
+
+</nav>
+</header>
+
+<section class="hero">
+<div class="capa">
+<h1>Street Shop</h1>
+
+<p>
+Street Shop, ropa que habla por ti 👕🔥
+Cada prenda expresa tu estilo, tu actitud y tu forma de ver la calle. Diseñamos outfits únicos que dicen más que mil palabras y te hacen destacar en cualquier lugar.
+</p>
+
+<a href="catalogo.html" class="btn">Ver Catálogo</a></div>
+</section>
+
+<footer>
+📍 La Ceja, Antioquia | 📞 3169196858 <br>
+STREET SHOP © 2026
+</footer>
+
+</body>
+</html>

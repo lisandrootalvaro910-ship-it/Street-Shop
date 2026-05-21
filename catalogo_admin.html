@@ -1,0 +1,362 @@
+<!-- catalogo_admin.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrador Catálogo - Street Shop</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.80)),
+url('https://ethic.es/wp-content/uploads/2019/08/graffitti.jpg')
+center/cover fixed no-repeat;
+color:white;
+padding:20px;
+}
+
+/* BRILLO */
+@keyframes brillar{
+0%{
+opacity:1;
+text-shadow:0 0 8px #00ff66,0 0 18px #00ff66;
+}
+100%{
+opacity:.6;
+text-shadow:0 0 18px #00ff66,0 0 35px #00ff66;
+}
+}
+
+/* HEADER */
+header{
+background:rgba(0,0,0,.80);
+padding:20px 30px;
+border-radius:22px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 0 20px rgba(0,255,100,.15);
+margin-bottom:25px;
+}
+
+header h1{
+font-size:34px;
+color:#00ff66;
+animation:brillar 1s infinite alternate;
+}
+
+.btn{
+padding:12px 18px;
+background:#00aaff;
+color:white;
+text-decoration:none;
+border:none;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+background:#00ff66;
+color:black;
+box-shadow:0 0 15px #00ff66;
+}
+
+/* CONTENIDO */
+.contenedor{
+display:grid;
+grid-template-columns:1fr 1.5fr;
+gap:25px;
+}
+
+.card{
+background:rgba(0,0,0,.82);
+padding:25px;
+border-radius:22px;
+box-shadow:0 0 20px rgba(0,170,255,.12);
+backdrop-filter:blur(4px);
+}
+
+.card h2{
+margin-bottom:18px;
+font-size:28px;
+color:#00aaff;
+}
+
+/* FORM */
+input, textarea, select{
+width:100%;
+padding:13px;
+margin-bottom:13px;
+border:none;
+border-radius:12px;
+background:#111;
+color:white;
+font-size:15px;
+outline:none;
+transition:.3s;
+}
+
+input:focus, textarea:focus, select:focus{
+box-shadow:0 0 12px rgba(0,255,100,.35);
+}
+
+textarea{
+height:90px;
+resize:none;
+}
+
+option{
+background:#111;
+color:white;
+}
+
+/* TABLA */
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+overflow:hidden;
+border-radius:12px;
+}
+
+th,td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #1a1a1a;
+font-size:14px;
+}
+
+th{
+background:#111;
+color:#00ff66;
+}
+
+tr:hover{
+background:rgba(255,255,255,.03);
+}
+
+.acciones button{
+margin:2px;
+padding:8px 10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+color:white;
+font-size:12px;
+font-weight:bold;
+}
+
+.editar{
+background:#00aaff;
+}
+
+.eliminar{
+background:#ff3b3b;
+}
+
+.mensaje{
+margin-top:12px;
+font-weight:bold;
+color:#00ff66;
+}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+.contenedor{
+grid-template-columns:1fr;
+}
+
+header{
+flex-direction:column;
+gap:15px;
+text-align:center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>👕 Street Shop Admin</h1>
+<a href="dashboard.html" class="btn">Volver</a>
+</header>
+
+<div class="contenedor">
+
+<!-- FORMULARIO -->
+<div class="card">
+<h2>Modificar Catálogo</h2>
+
+<input type="text" id="nombre" placeholder="Nombre de la camisa">
+
+<input type="number" id="precio" placeholder="Precio">
+
+<select id="talla">
+<option value="">Selecciona una talla</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+<option value="XXL">XXL</option>
+</select>
+
+<textarea id="descripcion" placeholder="Descripción del producto"></textarea>
+
+<input type="text" id="imagen" placeholder="URL de imagen">
+
+<button class="btn" onclick="guardarProducto()">Guardar Producto</button>
+
+<p class="mensaje" id="mensaje"></p>
+</div>
+
+<!-- TABLA -->
+<div class="card">
+<h2>Productos Registrados</h2>
+
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Precio</th>
+<th>Talla</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody id="tablaProductos">
+</tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let editando = -1;
+
+window.onload = function(){
+mostrarProductos();
+}
+
+function obtenerProductos(){
+return JSON.parse(localStorage.getItem("camisas")) || [];
+}
+
+function guardarStorage(lista){
+localStorage.setItem("camisas", JSON.stringify(lista));
+}
+
+function guardarProducto(){
+
+let nombre = document.getElementById("nombre").value.trim();
+let precio = document.getElementById("precio").value.trim();
+let talla = document.getElementById("talla").value;
+let descripcion = document.getElementById("descripcion").value.trim();
+let imagen = document.getElementById("imagen").value.trim();
+
+if(nombre==="" || precio==="" || talla===""){
+alert("Completa nombre, precio y talla");
+return;
+}
+
+if(imagen===""){
+imagen="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800";
+}
+
+let productos = obtenerProductos();
+
+let datos = {
+nombre:nombre,
+precio:precio,
+talla:talla,
+descripcion:descripcion,
+imagen:imagen
+};
+
+if(editando===-1){
+productos.push(datos);
+document.getElementById("mensaje").innerText="✅ Producto agregado";
+}else{
+productos[editando]=datos;
+document.getElementById("mensaje").innerText="✏️ Producto actualizado";
+editando=-1;
+}
+
+guardarStorage(productos);
+mostrarProductos();
+limpiar();
+}
+
+function mostrarProductos(){
+
+let productos = obtenerProductos();
+let tabla = document.getElementById("tablaProductos");
+
+tabla.innerHTML="";
+
+for(let i=0;i<productos.length;i++){
+
+tabla.innerHTML += `
+<tr>
+<td>${productos[i].nombre}</td>
+<td>$${productos[i].precio}</td>
+<td>${productos[i].talla}</td>
+<td class="acciones">
+<button class="editar" onclick="editar(${i})">Editar</button>
+<button class="eliminar" onclick="eliminarProducto(${i})">Eliminar</button>
+</td>
+</tr>
+`;
+}
+
+}
+
+function editar(i){
+
+let productos = obtenerProductos();
+
+document.getElementById("nombre").value = productos[i].nombre;
+document.getElementById("precio").value = productos[i].precio;
+document.getElementById("talla").value = productos[i].talla;
+document.getElementById("descripcion").value = productos[i].descripcion;
+document.getElementById("imagen").value = productos[i].imagen;
+
+editando = i;
+window.scrollTo(0,0);
+}
+
+function eliminarProducto(i){
+
+let productos = obtenerProductos();
+productos.splice(i,1);
+
+guardarStorage(productos);
+mostrarProductos();
+
+document.getElementById("mensaje").innerText="🗑️ Producto eliminado";
+}
+
+function limpiar(){
+document.getElementById("nombre").value="";
+document.getElementById("precio").value="";
+document.getElementById("talla").value="";
+document.getElementById("descripcion").value="";
+document.getElementById("imagen").value="";
+}
+
+</script>
+
+</body>
+</html>

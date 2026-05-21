@@ -1,0 +1,292 @@
+<!-- catalogo.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo - Street Shop</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+@keyframes brillo{
+0%{
+opacity:1;
+text-shadow:0 0 8px #00ff66,0 0 18px #00ff66;
+}
+100%{
+opacity:.6;
+text-shadow:0 0 18px #00ff66,0 0 35px #00ff66;
+}
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.82)),
+url('https://ethic.es/wp-content/uploads/2019/08/graffitti.jpg')
+center/cover fixed no-repeat;
+color:white;
+}
+
+/* HEADER */
+header{
+background:rgba(0,0,0,.88);
+padding:20px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 0 20px rgba(0,255,100,.15);
+}
+
+.logo{
+font-size:34px;
+font-weight:bold;
+color:#00ff66;
+animation:brillo 1s infinite alternate;
+}
+
+nav a{
+text-decoration:none;
+margin-left:18px;
+color:#00aaff;
+font-weight:bold;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00ff66;
+text-shadow:0 0 10px #00ff66;
+}
+
+/* TITULO */
+.titulo{
+text-align:center;
+padding:45px 20px;
+}
+
+.titulo h1{
+font-size:52px;
+color:#00ff66;
+animation:brillo 1s infinite alternate;
+}
+
+.titulo p{
+margin-top:10px;
+font-size:18px;
+color:#ddd;
+}
+
+/* CATALOGO */
+.catalogo{
+max-width:1250px;
+margin:auto;
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.95);
+border-radius:22px;
+overflow:hidden;
+box-shadow:0 0 18px rgba(255,255,255,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(0,255,100,.30);
+}
+
+.card img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+.info{
+padding:18px;
+text-align:center;
+}
+
+.info h3{
+font-size:28px;
+color:#000;
+margin-bottom:10px;
+}
+
+.precio{
+font-size:26px;
+font-weight:bold;
+color:#00aa44;
+margin:10px 0;
+}
+
+.desc{
+background:#f3f3f3;
+padding:12px;
+border-radius:12px;
+font-size:14px;
+color:#111;
+line-height:1.6;
+margin-bottom:15px;
+min-height:95px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 18px;
+background:#00aaff;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+background:#00ff66;
+color:black;
+box-shadow:0 0 15px #00ff66;
+}
+
+/* MENSAJE VACÍO */
+.vacio{
+grid-column:1/-1;
+text-align:center;
+font-size:28px;
+color:#fff;
+padding:40px;
+background:rgba(0,0,0,.55);
+border-radius:20px;
+}
+
+/* FOOTER */
+footer{
+margin-top:35px;
+background:rgba(0,0,0,.88);
+padding:22px;
+text-align:center;
+color:#00ff66;
+font-weight:bold;
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+gap:12px;
+text-align:center;
+}
+
+nav a{
+display:block;
+margin:8px 0;
+}
+
+.titulo h1{
+font-size:36px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">👕 Street Shop</div>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="catalogo.html">Catálogo</a>
+<a href="contacto.html">contacto</a>
+<a href="login.html">Administrador</a>
+</nav>
+</header>
+
+<section class="titulo">
+<h1>Nuestro Catálogo</h1>
+<p>Productos actualizados desde el panel administrador</p>
+</section>
+
+<section class="catalogo" id="catalogo">
+</section>
+
+<footer>
+Street Shop © 2026 | Moda Urbana
+</footer>
+
+<script>
+
+window.onload = function(){
+mostrarCatalogo();
+}
+
+function mostrarCatalogo(){
+
+let productos = JSON.parse(localStorage.getItem("camisas")) || [];
+let caja = document.getElementById("catalogo");
+
+caja.innerHTML = "";
+
+if(productos.length === 0){
+
+caja.innerHTML = `
+<div class="vacio">
+No hay productos registrados
+</div>
+`;
+
+return;
+}
+
+for(let i=0; i<productos.length; i++){
+
+let nombre = productos[i].nombre || "Producto";
+let precio = productos[i].precio || "0";
+let talla = productos[i].talla || "Disponible";
+let descripcion = productos[i].descripcion || "Sin descripción";
+let imagen = productos[i].imagen || "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800";
+
+caja.innerHTML += `
+
+<div class="card">
+
+<img src="${imagen}">
+
+<div class="info">
+
+<h3>${nombre}</h3>
+
+<div class="precio">$${precio}</div>
+
+<div class="desc">
+${descripcion}
+<br><br>
+Talla: ${talla}
+</div>
+<a class="btn"href="https:wa.me/573169196858">
+preguntar
+</a>
+
+
+</div>
+</div>
+
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
